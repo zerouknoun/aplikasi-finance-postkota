@@ -6,7 +6,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 export default function AdminDashboard({ user }) {
   const [salesData, setSalesData] = useState({ totalSales: 0, totalOrders: 0, orders: [] });
   const [products, setProducts] = useState([]);
-  const [newProduct, setNewProduct] = useState({ name: '', price: '', isCoffee: true });
+  const [newProduct, setNewProduct] = useState({ name: '', price: '', isCoffee: true, category: 'ICE' });
   const [period, setPeriod] = useState('weekly');
   const [activeTab, setActiveTab] = useState('dashboard');
 
@@ -66,9 +66,10 @@ export default function AdminDashboard({ user }) {
       await addDoc(collection(db, 'products'), {
         name: newProduct.name,
         price: Number(newProduct.price),
-        isCoffee: newProduct.isCoffee
+        isCoffee: newProduct.isCoffee,
+        category: newProduct.category || 'ICE'
       });
-      setNewProduct({ name: '', price: '', isCoffee: true });
+      setNewProduct({ name: '', price: '', isCoffee: true, category: 'ICE' });
     } catch (err) {
       console.error('Failed to add product', err);
     }
@@ -216,7 +217,9 @@ export default function AdminDashboard({ user }) {
                           {order.isLoan ? (
                             <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Pinjaman</span>
                           ) : (
-                            <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Lunas</span>
+                            <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                              Lunas ({order.paymentMethod || 'TUNAI'})
+                            </span>
                           )}
                         </td>
                         <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm text-gray-900 text-right font-medium">Rp {order.totalAmount.toLocaleString()}</td>
@@ -268,6 +271,18 @@ export default function AdminDashboard({ user }) {
                       onChange={e => setNewProduct({...newProduct, price: e.target.value})}
                     />
                   </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700">Kategori Menu</label>
+                    <select 
+                      className="w-full px-4 py-2 mt-1 border rounded-lg focus:ring-brand-500 focus:border-brand-500 bg-white"
+                      value={newProduct.category}
+                      onChange={e => setNewProduct({...newProduct, category: e.target.value})}
+                    >
+                      <option value="ICE">A. ICE (Dingin)</option>
+                      <option value="HOT">B. HOT (Panas)</option>
+                      <option value="LAINNYA">C. Lainnya</option>
+                    </select>
+                  </div>
                   <div className="flex items-center mt-2">
                     <input 
                       type="checkbox" 
@@ -297,7 +312,8 @@ export default function AdminDashboard({ user }) {
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Menu</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Harga</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tipe</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kategori</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cup/Bahan</th>
                       <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
                     </tr>
                   </thead>
@@ -311,11 +327,14 @@ export default function AdminDashboard({ user }) {
                         <tr key={product.id} className="hover:bg-gray-50">
                           <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm font-medium text-gray-900">{product.name}</td>
                           <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm text-gray-500">Rp {product.price.toLocaleString()}</td>
+                          <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm font-semibold text-brand-600">
+                            {product.category || 'ICE'}
+                          </td>
                           <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm">
                             {product.isCoffee ? (
-                              <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-brand-100 text-brand-800">Kopi (Pakai Cup)</span>
+                              <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-brand-100 text-brand-800">Pakai Cup</span>
                             ) : (
-                              <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Lainnya</span>
+                              <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Tanpa Cup</span>
                             )}
                           </td>
                           <td className="px-4 md:px-6 py-3 md:py-4 whitespace-nowrap text-xs md:text-sm text-right">

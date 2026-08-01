@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { db, auth } from '../firebase';
 import { collection, query, where, onSnapshot, orderBy, addDoc, deleteDoc, doc } from 'firebase/firestore';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import EmployeeManager from '../components/EmployeeManager';
 
 export default function AdminDashboard({ user }) {
   const [salesData, setSalesData] = useState({ totalSales: 0, totalOrders: 0, orders: [] });
@@ -140,6 +141,12 @@ export default function AdminDashboard({ user }) {
             className={`whitespace-nowrap flex-1 md:w-full text-center md:text-left px-4 md:px-6 py-3 text-sm md:text-base transition-colors ${activeTab === 'menu' ? 'bg-brand-800 md:border-l-4 border-b-4 md:border-b-0 border-brand-400 text-brand-50' : 'text-brand-300 hover:bg-brand-800 hover:text-white border-b-4 md:border-b-0 border-transparent'}`}
           >
             Menu
+          </button>
+          <button 
+            onClick={() => setActiveTab('employees')} 
+            className={`whitespace-nowrap flex-1 md:w-full text-center md:text-left px-4 md:px-6 py-3 text-sm md:text-base transition-colors ${activeTab === 'employees' ? 'bg-brand-800 md:border-l-4 border-b-4 md:border-b-0 border-brand-400 text-brand-50' : 'text-brand-300 hover:bg-brand-800 hover:text-white border-b-4 md:border-b-0 border-transparent'}`}
+          >
+            👥 Karyawan
           </button>
         </nav>
 
@@ -320,7 +327,7 @@ export default function AdminDashboard({ user }) {
                   <tbody className="divide-y divide-gray-100">
                     {products.length === 0 ? (
                       <tr>
-                        <td colSpan="4" className="px-6 py-8 text-center text-sm text-gray-500">Belum ada menu yang ditambahkan</td>
+                        <td colSpan="5" className="px-6 py-8 text-center text-sm text-gray-500">Belum ada menu yang ditambahkan</td>
                       </tr>
                     ) : (
                       products.map(product => (
@@ -355,6 +362,8 @@ export default function AdminDashboard({ user }) {
             </div>
           </div>
         )}
+
+        {activeTab === 'employees' && <EmployeeManager />}
       </div>
     </div>
   );

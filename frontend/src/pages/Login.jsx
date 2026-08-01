@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { auth, db } from '../firebase';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
 
 import { Capacitor } from '@capacitor/core';
 
@@ -55,38 +55,6 @@ export default function Login({ setUser }) {
     }
   };
 
-  const handleAutoSetup = async () => {
-    try {
-      setError('Sedang membuat akun Master...');
-      
-      // Setup Admin
-      try {
-        const adminCred = await createUserWithEmailAndPassword(auth, 'admin@kopitakalar.com', 'admin123');
-        await setDoc(doc(db, 'users', adminCred.user.uid), {
-          username: 'Admin Utama',
-          role: 'ADMIN'
-        });
-      } catch (e) {
-        if (e.code !== 'auth/email-already-in-use') throw e;
-      }
-
-      // Setup Cashier
-      try {
-        const kasirCred = await createUserWithEmailAndPassword(auth, 'kasir@kopitakalar.com', 'kasir123');
-        await setDoc(doc(db, 'users', kasirCred.user.uid), {
-          username: 'Kasir Shift',
-          role: 'CASHIER'
-        });
-      } catch (e) {
-        if (e.code !== 'auth/email-already-in-use') throw e;
-      }
-
-      setError('Akun berhasil dibuat! Silakan login.');
-    } catch (err) {
-      console.error(err);
-      setError(`Gagal: ${err.message}. Pastikan Config Firebase benar dan Auth/Firestore sudah aktif.`);
-    }
-  };
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-brand-900">
@@ -129,14 +97,6 @@ export default function Login({ setUser }) {
           </button>
         </form>
         
-        <div className="pt-4 mt-6 border-t border-gray-100 text-center">
-          <button 
-            onClick={handleAutoSetup}
-            className="text-xs text-brand-600 hover:text-brand-800 underline"
-          >
-            Generate Akun Master Otomatis (Demo)
-          </button>
-        </div>
       </div>
     </div>
   );

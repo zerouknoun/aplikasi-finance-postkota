@@ -25,5 +25,3 @@ android/
 ios/
 
 # Firebase config
-frontend/src/firebase.js
-firebase.js

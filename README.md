@@ -69,13 +69,6 @@ Aplikasi tidak dapat berjalan tanpa konfigurasi Cloud Firebase.
    ```
 4. Buka URL yang muncul (biasanya `http://localhost:5173`) di browser.
 
-### 4. Membuat Akun Master (Demo)
-Aplikasi ini dilengkapi skrip *Auto-Setup* rahasia untuk mempermudah.
-1. Saat berada di layar Login aplikasi (di browser), cari tulisan kecil di paling bawah berbunyi **"Generate Akun Master Otomatis (Demo)"**.
-2. Klik tombol tersebut.
-3. Anda bisa login menggunakan akun bawaan:
-   - **Admin**: `admin@kopitakalar.com` (Pass: `admin123`)
-   - **Kasir**: `kasir@kopitakalar.com` (Pass: `kasir123`)
 
 ---
 

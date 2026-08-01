@@ -4,6 +4,8 @@ import { auth, db } from '../firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
+import { Capacitor } from '@capacitor/core';
+
 export default function Login({ setUser }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -22,13 +24,28 @@ export default function Login({ setUser }) {
       
       if (userDoc.exists()) {
         const userData = { id: firebaseUser.uid, ...userDoc.data() };
-        localStorage.setItem('user', JSON.stringify(userData));
-        setUser(userData);
+        const isNative = Capacitor.isNativePlatform();
 
-        if (userData.role === 'ADMIN') {
-          navigate('/admin');
-        } else {
+        if (isNative) {
+          // APLIKASI ANDROID (Hanya Kasir)
+          if (userData.role !== 'CASHIER') {
+            setError('Aplikasi Android ini khusus untuk Kasir.');
+            auth.signOut();
+            return;
+          }
+          localStorage.setItem('user', JSON.stringify(userData));
+          setUser(userData);
           navigate('/cashier/init');
+        } else {
+          // WEBSITE VERCEL (Hanya Admin)
+          if (userData.role !== 'ADMIN') {
+            setError('Website ini khusus untuk Admin.');
+            auth.signOut();
+            return;
+          }
+          localStorage.setItem('user', JSON.stringify(userData));
+          setUser(userData);
+          navigate('/admin');
         }
       } else {
         setError('User role not found in database.');

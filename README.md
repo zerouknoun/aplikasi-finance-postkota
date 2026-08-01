@@ -69,7 +69,13 @@ Aplikasi tidak dapat berjalan tanpa konfigurasi Cloud Firebase.
    ```
 4. Buka URL yang muncul (biasanya `http://localhost:5173`) di browser.
 
+<<<<<<< HEAD
 
+=======
+### 4. Membuat Akun Master (Demo)
+Aplikasi ini dilengkapi skrip *Auto-Setup* rahasia untuk mempermudah.
+1. Saat berada di layar Login aplikasi (di browser), cari tulisan kecil di paling bawah berbunyi **"Generate Akun Master Otomatis (Demo)"**.
+>>>>>>> 35692b0 (Update UI responsif untuk mobile dan Web & Setup Capacitor)
 ---
 
 ## 🗂️ Struktur Folder Utama

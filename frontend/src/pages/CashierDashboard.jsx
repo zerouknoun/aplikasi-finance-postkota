@@ -116,54 +116,67 @@ export default function CashierDashboard({ user }) {
   };
 
   return (
-    <div className="flex h-screen bg-gray-50">
-      <div className="flex-1 p-6 overflow-y-auto">
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-800">Menu - Kopi Takalar</h1>
-          <button onClick={handleEndShift} className="px-4 py-2 text-white bg-red-600 rounded-lg hover:bg-red-700">
+    <div className="flex flex-col lg:flex-row h-screen bg-gray-50 overflow-hidden">
+      {/* Kiri: Area Produk */}
+      <div className="flex-1 p-4 lg:p-6 overflow-y-auto">
+        <div className="flex justify-between items-center mb-4 lg:mb-6">
+          <h1 className="text-xl lg:text-2xl font-bold text-gray-800">Menu Kopi</h1>
+          <button onClick={handleEndShift} className="px-3 py-2 lg:px-4 text-sm lg:text-base text-white bg-red-600 rounded-lg hover:bg-red-700">
             End Shift
           </button>
         </div>
         
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-6 pb-4">
           {products.map(p => (
-            <div key={p.id} onClick={() => addToCart(p)} className="p-4 bg-white rounded-xl shadow-sm cursor-pointer hover:shadow-md transition-shadow">
-              <div className="h-32 bg-brand-100 rounded-lg flex items-center justify-center mb-4">
-                <span className="text-4xl">☕</span>
+            <div key={p.id} onClick={() => addToCart(p)} className="p-3 lg:p-4 bg-white rounded-xl shadow-sm cursor-pointer hover:shadow-md transition-shadow active:scale-95">
+              <div className="h-24 lg:h-32 bg-brand-100 rounded-lg flex items-center justify-center mb-3">
+                <span className="text-3xl lg:text-4xl">☕</span>
               </div>
-              <h3 className="font-semibold text-gray-800">{p.name}</h3>
-              <p className="text-brand-600 font-bold">Rp {p.price.toLocaleString()}</p>
+              <h3 className="font-semibold text-gray-800 text-sm lg:text-base line-clamp-2 leading-tight">{p.name}</h3>
+              <p className="text-brand-600 font-bold text-sm lg:text-base mt-1">Rp {p.price.toLocaleString()}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="w-96 bg-white border-l shadow-xl flex flex-col">
-        <div className="p-6 border-b">
-          <h2 className="text-xl font-bold text-gray-800">Current Order</h2>
-          <p className="text-sm text-gray-500">Cashier: {user.username}</p>
+      {/* Kanan / Bawah: Area Keranjang */}
+      <div className="w-full lg:w-96 bg-white border-t lg:border-t-0 lg:border-l shadow-[0_-4px_10px_rgba(0,0,0,0.05)] lg:shadow-xl flex flex-col h-[45vh] lg:h-full shrink-0 relative z-10">
+        <div className="p-4 lg:p-6 border-b shrink-0 bg-white flex justify-between items-center">
+          <div>
+            <h2 className="text-lg lg:text-xl font-bold text-gray-800">Pesanan Saat Ini</h2>
+            <p className="text-xs lg:text-sm text-gray-500">Kasir: {user.username}</p>
+          </div>
+          <div className="bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-bold">
+            {cart.reduce((sum, item) => sum + item.quantity, 0)} Item
+          </div>
         </div>
         
-        <div className="flex-1 p-6 overflow-y-auto">
-          {cart.map(item => (
-            <div key={item.productId} className="flex justify-between items-center mb-4 pb-4 border-b">
-              <div>
-                <h4 className="font-medium text-gray-800">{item.name}</h4>
-                <p className="text-sm text-gray-500">Rp {item.price.toLocaleString()} x {item.quantity}</p>
-              </div>
-              <div className="text-right">
-                <p className="font-semibold text-gray-800">Rp {(item.price * item.quantity).toLocaleString()}</p>
-                <button onClick={() => removeFromCart(item.productId)} className="text-sm text-red-500 hover:text-red-700">Remove</button>
-              </div>
+        <div className="flex-1 p-4 lg:p-6 overflow-y-auto bg-gray-50/50">
+          {cart.length === 0 ? (
+            <div className="flex h-full items-center justify-center text-gray-400 text-sm">
+              Belum ada pesanan
             </div>
-          ))}
+          ) : (
+            cart.map(item => (
+              <div key={item.productId} className="flex justify-between items-center mb-3 lg:mb-4 pb-3 lg:pb-4 border-b">
+                <div className="flex-1 pr-2">
+                  <h4 className="font-medium text-gray-800 text-sm lg:text-base leading-tight">{item.name}</h4>
+                  <p className="text-xs lg:text-sm text-gray-500 mt-1">Rp {item.price.toLocaleString()} x {item.quantity}</p>
+                </div>
+                <div className="text-right shrink-0">
+                  <p className="font-semibold text-gray-800 text-sm lg:text-base">Rp {(item.price * item.quantity).toLocaleString()}</p>
+                  <button onClick={() => removeFromCart(item.productId)} className="text-xs lg:text-sm text-red-500 hover:text-red-700 mt-1 p-1 -m-1">Hapus</button>
+                </div>
+              </div>
+            ))
+          )}
         </div>
 
-        <div className="p-6 bg-gray-50">
-          <div className="flex items-center justify-between mb-4">
-            <label className="flex items-center space-x-2 cursor-pointer">
-              <input type="checkbox" checked={isLoan} onChange={e => setIsLoan(e.target.checked)} className="rounded text-brand-600 focus:ring-brand-500" />
-              <span className="text-sm text-gray-700">Catat sebagai Pinjaman</span>
+        <div className="p-4 lg:p-6 bg-white border-t shrink-0">
+          <div className="flex items-center justify-between mb-3 lg:mb-4">
+            <label className="flex items-center space-x-2 cursor-pointer p-1 -m-1">
+              <input type="checkbox" checked={isLoan} onChange={e => setIsLoan(e.target.checked)} className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4 lg:w-5 lg:h-5" />
+              <span className="text-sm lg:text-base text-gray-700">Catat Kasbon</span>
             </label>
           </div>
           
@@ -171,23 +184,23 @@ export default function CashierDashboard({ user }) {
             <input 
               type="text" 
               placeholder="Nama Peminjam" 
-              className="w-full px-4 py-2 mb-4 border rounded-lg focus:ring-brand-500"
+              className="w-full px-3 py-2 lg:px-4 lg:py-2 mb-3 lg:mb-4 border rounded-lg focus:ring-brand-500 text-sm lg:text-base"
               value={loanCustomer}
               onChange={e => setLoanCustomer(e.target.value)}
             />
           )}
 
-          <div className="flex justify-between items-center mb-6">
-            <span className="text-lg text-gray-600">Total</span>
-            <span className="text-2xl font-bold text-brand-600">Rp {calculateTotal().toLocaleString()}</span>
+          <div className="flex justify-between items-center mb-3 lg:mb-6">
+            <span className="text-base lg:text-lg text-gray-600">Total</span>
+            <span className="text-xl lg:text-2xl font-bold text-brand-600">Rp {calculateTotal().toLocaleString()}</span>
           </div>
           
           <button 
             onClick={handleCheckout} 
             disabled={cart.length === 0 || (isLoan && !loanCustomer)}
-            className="w-full py-4 text-white bg-brand-600 rounded-xl hover:bg-brand-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-bold text-lg shadow-lg transition-all"
+            className="w-full py-3 lg:py-4 text-white bg-brand-600 rounded-xl hover:bg-brand-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-bold text-base lg:text-lg shadow-lg transition-all active:scale-95"
           >
-            {isLoan ? 'Simpan Pinjaman' : 'Charge Rp ' + calculateTotal().toLocaleString()}
+            {isLoan ? 'Simpan Kasbon' : 'Charge Rp ' + calculateTotal().toLocaleString()}
           </button>
         </div>
       </div>

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "149946310724",
+    "project_id": "postkota-2899f",
+    "storage_bucket": "postkota-2899f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149946310724:android:61445bde7f001715881c11",
+        "android_client_info": {
+          "package_name": "com.postkota"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "149946310724-3jiuvin419vejsnvhie76a3rqini54s7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjMgi8eyO4RTpuiW5O1EK5yOlWeyBuNE8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "149946310724-3jiuvin419vejsnvhie76a3rqini54s7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

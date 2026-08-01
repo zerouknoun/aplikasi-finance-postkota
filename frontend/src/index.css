@@ -3,7 +3,28 @@
 @tailwind utilities;
 
 @layer base {
+  html, body {
+    /* Prevent pull-to-refresh bounce effect on Android/iOS */
+    overscroll-behavior-y: none;
+    /* Prevent blue flash highlight when tapping elements on Android */
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-gray-50 text-gray-900;
+    /* Prevent text selection when long-pressing (except for inputs) */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Allow text selection on inputs and textareas */
+  input, textarea {
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+
+  /* Hide scrollbars for a cleaner native look */
+  ::-webkit-scrollbar {
+    display: none;
   }
 }

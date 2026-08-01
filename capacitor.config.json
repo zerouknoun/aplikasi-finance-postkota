@@ -1,0 +1,5 @@
+{
+  "appId": "com.kopitakalar.pos",
+  "appName": "Kopi Takalar POS",
+  "webDir": "frontend/dist"
+}

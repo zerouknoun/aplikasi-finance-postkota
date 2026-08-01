@@ -120,7 +120,10 @@ export default function CashierDashboard({ user }) {
       {/* Kiri: Area Produk */}
       <div className="flex-1 p-4 lg:p-6 overflow-y-auto">
         <div className="flex justify-between items-center mb-4 lg:mb-6">
-          <h1 className="text-xl lg:text-2xl font-bold text-gray-800">Menu Kopi</h1>
+          <div className="flex items-center space-x-3">
+            <img src="/logo.png" alt="Logo" className="w-8 h-8 lg:w-10 lg:h-10 object-contain rounded-full bg-white p-1 shadow-sm" />
+            <h1 className="text-xl lg:text-2xl font-bold text-gray-800">Menu</h1>
+          </div>
           <button onClick={handleEndShift} className="px-3 py-2 lg:px-4 text-sm lg:text-base text-white bg-red-600 rounded-lg hover:bg-red-700">
             End Shift
           </button>

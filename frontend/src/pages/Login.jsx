@@ -75,6 +75,7 @@ export default function Login({ setUser }) {
     <div className="flex items-center justify-center min-h-screen bg-brand-900">
       <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-2xl shadow-xl">
         <div className="text-center">
+          <img src="/logo.png" alt="Logo" className="w-24 h-24 mx-auto mb-4 object-contain" />
           <h1 className="text-3xl font-bold text-brand-800">Kopi Takalar</h1>
           <p className="mt-2 text-sm text-gray-500">Sign in to your account</p>
         </div>

@@ -109,9 +109,12 @@ export default function AdminDashboard({ user }) {
       {/* Sidebar / Topbar */}
       <div className="w-full md:w-64 bg-brand-900 text-white flex flex-col shrink-0 z-20">
         <div className="p-4 md:p-6 flex justify-between items-center md:block">
-          <div>
-            <h2 className="text-xl md:text-2xl font-bold text-brand-100">Admin Panel</h2>
-            <p className="text-brand-400 text-xs md:text-sm mt-1">{user.username}</p>
+          <div className="flex items-center space-x-3">
+            <img src="/logo.png" alt="Logo" className="w-10 h-10 object-contain rounded-full bg-white p-1" />
+            <div>
+              <h2 className="text-xl md:text-2xl font-bold text-brand-100">Admin Panel</h2>
+              <p className="text-brand-400 text-xs md:text-sm mt-1">{user.username}</p>
+            </div>
           </div>
           <button onClick={handleLogout} className="md:hidden px-3 py-1 text-sm text-brand-200 border border-brand-700 rounded hover:bg-brand-800">
             Logout

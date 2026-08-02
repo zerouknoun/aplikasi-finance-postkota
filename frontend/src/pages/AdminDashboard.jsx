@@ -146,7 +146,7 @@ export default function AdminDashboard({ user }) {
             onClick={() => setActiveTab('employees')} 
             className={`whitespace-nowrap flex-1 md:w-full text-center md:text-left px-4 md:px-6 py-3 text-sm md:text-base transition-colors ${activeTab === 'employees' ? 'bg-brand-800 md:border-l-4 border-b-4 md:border-b-0 border-brand-400 text-brand-50' : 'text-brand-300 hover:bg-brand-800 hover:text-white border-b-4 md:border-b-0 border-transparent'}`}
           >
-            👥 Karyawan
+            Karyawan
           </button>
         </nav>
 

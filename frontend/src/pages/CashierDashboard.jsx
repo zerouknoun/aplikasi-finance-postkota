@@ -10,6 +10,7 @@ export default function CashierDashboard({ user }) {
   const [isLoan, setIsLoan] = useState(false);
   const [loanCustomer, setLoanCustomer] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('TUNAI');
+  const [amountPaid, setAmountPaid] = useState('');
   const [showReceipt, setShowReceipt] = useState(false);
   const [lastOrder, setLastOrder] = useState(null);
   
@@ -130,6 +131,7 @@ export default function CashierDashboard({ user }) {
       setIsLoan(false);
       setLoanCustomer('');
       setPaymentMethod('TUNAI');
+      setAmountPaid('');
     } catch (err) {
       console.error(err);
       alert('Checkout failed');
@@ -381,15 +383,15 @@ export default function CashierDashboard({ user }) {
     <div className="flex flex-col lg:flex-row h-screen bg-gray-50 overflow-hidden">
       {/* Kiri: Area Produk */}
       <div className="flex-1 p-4 lg:p-6 overflow-y-auto">
-        <div className="flex justify-between items-center mb-4 lg:mb-6">
-          <div className="flex items-center space-x-3">
+        <div className="flex justify-between items-center mb-3 lg:mb-6">
+          <div className="flex items-center space-x-2 lg:space-x-3">
             <img src="/logo.png" alt="Logo" className="w-8 h-8 lg:w-10 lg:h-10 object-contain rounded-full bg-white p-1 shadow-sm" />
-            <h1 className="text-xl lg:text-2xl font-bold text-gray-800">Menu</h1>
+            <h1 className="text-lg lg:text-2xl font-bold text-gray-800">Menu</h1>
           </div>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-1 lg:space-x-2">
             <button 
               onClick={() => setShowExpenseModal(true)} 
-              className="px-3 py-2 text-sm lg:text-base text-gray-700 bg-white border rounded-lg hover:bg-gray-50 flex items-center shadow-sm"
+              className="px-2 py-1.5 lg:px-3 lg:py-2 text-xs lg:text-base text-gray-700 bg-white border rounded-lg hover:bg-gray-50 flex items-center shadow-sm"
             >
               🛒 Belanja
             </button>
@@ -398,42 +400,42 @@ export default function CashierDashboard({ user }) {
                 setShowPrinterSettings(true);
                 loadDevices();
               }} 
-              className="px-3 py-2 text-sm lg:text-base text-gray-700 bg-white border rounded-lg hover:bg-gray-50 flex items-center shadow-sm"
+              className="px-2 py-1.5 lg:px-3 lg:py-2 text-xs lg:text-base text-gray-700 bg-white border rounded-lg hover:bg-gray-50 flex items-center shadow-sm"
             >
               ⚙️ Printer
             </button>
-            <button onClick={generateEndShiftReport} className="px-3 py-2 lg:px-4 text-sm lg:text-base text-white bg-red-600 rounded-lg hover:bg-red-700 shadow-sm">
+            <button onClick={generateEndShiftReport} className="px-2 py-1.5 lg:px-4 text-xs lg:text-base text-white bg-red-600 rounded-lg hover:bg-red-700 shadow-sm">
               End Shift
             </button>
           </div>
         </div>
         
-        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 lg:gap-6 pb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2 lg:gap-6 pb-4">
           {products.map(p => (
-            <div key={p.id} onClick={() => addToCart(p)} className="p-3 lg:p-4 bg-white rounded-xl shadow-sm cursor-pointer hover:shadow-md transition-shadow active:scale-95">
-              <div className="h-24 lg:h-32 bg-brand-100 rounded-lg flex items-center justify-center mb-3">
-                <span className="text-3xl lg:text-4xl">☕</span>
+            <div key={p.id} onClick={() => addToCart(p)} className="p-2 lg:p-4 bg-white rounded-xl shadow-sm cursor-pointer hover:shadow-md transition-shadow active:scale-95">
+              <div className="h-16 lg:h-32 bg-brand-100 rounded-lg flex items-center justify-center mb-2 lg:mb-3">
+                <span className="text-2xl lg:text-4xl">☕</span>
               </div>
-              <h3 className="font-semibold text-gray-800 text-sm lg:text-base line-clamp-2 leading-tight">{p.name}</h3>
-              <p className="text-brand-600 font-bold text-sm lg:text-base mt-1">Rp {p.price.toLocaleString()}</p>
+              <h3 className="font-semibold text-gray-800 text-xs lg:text-base line-clamp-2 leading-tight">{p.name}</h3>
+              <p className="text-brand-600 font-bold text-xs lg:text-base mt-1">Rp {p.price.toLocaleString()}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Kanan / Bawah: Area Keranjang */}
-      <div className="w-full lg:w-96 bg-white border-t lg:border-t-0 lg:border-l shadow-[0_-4px_10px_rgba(0,0,0,0.05)] lg:shadow-xl flex flex-col h-[45vh] lg:h-full shrink-0 relative z-10">
-        <div className="p-4 lg:p-6 border-b shrink-0 bg-white flex justify-between items-center">
+      <div className="w-full lg:w-96 bg-white border-t lg:border-t-0 lg:border-l shadow-[0_-4px_10px_rgba(0,0,0,0.05)] lg:shadow-xl flex flex-col h-[40vh] lg:h-full shrink-0 relative z-10">
+        <div className="p-3 lg:p-6 border-b shrink-0 bg-white flex justify-between items-center">
           <div>
-            <h2 className="text-lg lg:text-xl font-bold text-gray-800">Pesanan Saat Ini</h2>
-            <p className="text-xs lg:text-sm text-gray-500">Kasir: {user.username}</p>
+            <h2 className="text-base lg:text-xl font-bold text-gray-800">Pesanan Saat Ini</h2>
+            <p className="text-[10px] lg:text-sm text-gray-500">Kasir: {user.username}</p>
           </div>
-          <div className="bg-brand-100 text-brand-700 px-3 py-1 rounded-full text-sm font-bold">
+          <div className="bg-brand-100 text-brand-700 px-2 py-1 lg:px-3 lg:py-1 rounded-full text-xs lg:text-sm font-bold">
             {cart.reduce((sum, item) => sum + item.quantity, 0)} Item
           </div>
         </div>
         
-        <div className="flex-1 p-4 lg:p-6 overflow-y-auto bg-gray-50/50">
+        <div className="flex-1 p-3 lg:p-6 overflow-y-auto bg-gray-50/50">
           {cart.length === 0 ? (
             <div className="flex h-full items-center justify-center text-gray-400 text-sm">
               Belum ada pesanan
@@ -454,11 +456,11 @@ export default function CashierDashboard({ user }) {
           )}
         </div>
 
-        <div className="p-4 lg:p-6 bg-white border-t shrink-0">
+        <div className="p-3 lg:p-6 bg-white border-t shrink-0">
           
           {/* Payment Method Selector */}
           {!isLoan && (
-            <div className="mb-4">
+            <div className="mb-2 lg:mb-4">
               <label className="block text-xs lg:text-sm font-medium text-gray-700 mb-2">Metode Pembayaran</label>
               <div className="grid grid-cols-3 gap-2">
                 {['TUNAI', 'QRIS', 'TRANSFER'].map(method => (
@@ -495,15 +497,34 @@ export default function CashierDashboard({ user }) {
             />
           )}
 
-          <div className="flex justify-between items-center mb-3 lg:mb-6">
-            <span className="text-base lg:text-lg text-gray-600">Total</span>
+          {!isLoan && paymentMethod === 'TUNAI' && (
+            <div className="mb-2 lg:mb-4 bg-gray-50 p-2 lg:p-3 rounded-lg border border-gray-100">
+              <label className="block text-[10px] lg:text-sm font-medium text-gray-700 mb-1">Uang Diterima (Rp)</label>
+              <input 
+                type="number" 
+                className="w-full px-2 py-1 lg:px-3 lg:py-2 border rounded focus:ring-brand-500 font-bold text-sm lg:text-base"
+                value={amountPaid}
+                onChange={e => setAmountPaid(e.target.value)}
+                placeholder="0"
+              />
+              {amountPaid && Number(amountPaid) >= calculateTotal() && (
+                <div className="mt-1 flex justify-between text-xs lg:text-sm">
+                  <span className="text-gray-600">Kembali:</span>
+                  <span className="font-bold text-green-600 text-sm lg:text-base">Rp {(Number(amountPaid) - calculateTotal()).toLocaleString()}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="flex justify-between items-center mb-2 lg:mb-6">
+            <span className="text-sm lg:text-lg text-gray-600">Total</span>
             <span className="text-xl lg:text-2xl font-bold text-brand-600">Rp {calculateTotal().toLocaleString()}</span>
           </div>
           
           <button 
             onClick={handleCheckout} 
             disabled={cart.length === 0 || (isLoan && !loanCustomer)}
-            className="w-full py-3 lg:py-4 text-white bg-brand-600 rounded-xl hover:bg-brand-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-bold text-base lg:text-lg shadow-lg transition-all active:scale-95"
+            className="w-full py-2 lg:py-4 text-white bg-brand-600 rounded-xl hover:bg-brand-700 disabled:bg-gray-400 disabled:cursor-not-allowed font-bold text-sm lg:text-lg shadow-lg transition-all active:scale-95"
           >
             {isLoan ? 'Simpan Kasbon' : 'Charge Rp ' + calculateTotal().toLocaleString()}
           </button>

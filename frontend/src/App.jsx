@@ -4,6 +4,9 @@ import Login from './pages/Login';
 import CashierDashboard from './pages/CashierDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import ShiftInit from './pages/ShiftInit';
+import { auth, db } from './firebase';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc } from 'firebase/firestore';
 
 import { Capacitor } from '@capacitor/core';
 
@@ -12,6 +15,27 @@ function App() {
     const storedUser = localStorage.getItem('user');
     return storedUser ? JSON.parse(storedUser) : null;
   });
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (firebaseUser) {
+        try {
+          const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
+          if (userDoc.exists()) {
+            const userData = { id: firebaseUser.uid, ...userDoc.data() };
+            localStorage.setItem('user', JSON.stringify(userData));
+            setUser(userData);
+          }
+        } catch (err) {
+          console.error("Auth restore error:", err);
+        }
+      } else {
+        localStorage.removeItem('user');
+        setUser(null);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
 
   const isNative = Capacitor.isNativePlatform();
 

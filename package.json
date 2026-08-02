@@ -5,6 +5,7 @@
     "cordova-plugin-bluetooth-serial": "^0.4.7"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^8.5.0"
   }
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db, auth } from '../firebase';
 import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
@@ -7,6 +7,28 @@ export default function ShiftInit({ user }) {
   const [startingCups, setStartingCups] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const checkActiveShift = async () => {
+      try {
+        const q = query(
+          collection(db, 'shifts'), 
+          where('userId', '==', user.id),
+          where('status', '==', 'ACTIVE')
+        );
+        const querySnapshot = await getDocs(q);
+
+        if (!querySnapshot.empty) {
+          // Shift is already active, skip this screen
+          localStorage.setItem('activeShiftId', querySnapshot.docs[0].id);
+          navigate('/cashier', { replace: true });
+        }
+      } catch (err) {
+        console.error("Error checking active shift:", err);
+      }
+    };
+    checkActiveShift();
+  }, [user, navigate]);
 
   const handleStartShift = async (e) => {
     e.preventDefault();

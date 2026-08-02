@@ -29,12 +29,12 @@ export default function EmployeeManager() {
     });
 
     // 2. Fetch Active Shifts
-    const qShifts = query(collection(db, 'shifts'), where('status', '==', 'OPEN'));
+    const qShifts = query(collection(db, 'shifts'), where('status', '==', 'ACTIVE'));
     const unsubShifts = onSnapshot(qShifts, (snap) => {
       const shiftsObj = {};
       snap.forEach(d => {
         const data = d.data();
-        shiftsObj[data.cashierId] = { id: d.id, ...data, cupsUsed: 0 };
+        shiftsObj[data.userId] = { id: d.id, ...data, cupsUsed: 0 };
       });
       setActiveShifts(shiftsObj);
     });

@@ -1,15 +1,23 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { db, auth } from '../firebase';
-import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
+import { collection, addDoc, setDoc, doc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 
 export default function ShiftInit({ user }) {
   const [startingCups, setStartingCups] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
     const checkActiveShift = async () => {
+      // Cek localStorage dulu untuk mempercepat dan mendukung offline
+      const savedShiftId = localStorage.getItem('activeShiftId');
+      if (savedShiftId) {
+        navigate('/cashier', { replace: true });
+        return;
+      }
+
       try {
         const q = query(
           collection(db, 'shifts'), 
@@ -22,9 +30,12 @@ export default function ShiftInit({ user }) {
           // Shift is already active, skip this screen
           localStorage.setItem('activeShiftId', querySnapshot.docs[0].id);
           navigate('/cashier', { replace: true });
+        } else {
+          setIsLoading(false);
         }
       } catch (err) {
         console.error("Error checking active shift:", err);
+        setIsLoading(false);
       }
     };
     checkActiveShift();
@@ -32,6 +43,7 @@ export default function ShiftInit({ user }) {
 
   const handleStartShift = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
     try {
       // Check if active shift exists
       const q = query(
@@ -44,12 +56,13 @@ export default function ShiftInit({ user }) {
       if (!querySnapshot.empty) {
         // Shift already active
         localStorage.setItem('activeShiftId', querySnapshot.docs[0].id);
-        navigate('/cashier');
+        navigate('/cashier', { replace: true });
         return;
       }
 
-      // Create new shift
-      const docRef = await addDoc(collection(db, 'shifts'), {
+      // Create new shift (Offline friendly)
+      const newShiftRef = doc(collection(db, 'shifts'));
+      setDoc(newShiftRef, {
         userId: user.id,
         username: user.username,
         startingCups: parseInt(startingCups),
@@ -58,10 +71,12 @@ export default function ShiftInit({ user }) {
         startTime: serverTimestamp()
       });
       
-      localStorage.setItem('activeShiftId', docRef.id);
-      navigate('/cashier');
+      localStorage.setItem('activeShiftId', newShiftRef.id);
+      navigate('/cashier', { replace: true });
     } catch (err) {
+      console.error(err);
       setError('Failed to start shift');
+      setIsLoading(false);
     }
   };
 
@@ -71,6 +86,17 @@ export default function ShiftInit({ user }) {
     localStorage.removeItem('activeShiftId');
     window.location.href = '/login';
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-100">
+        <div className="flex flex-col items-center">
+          <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+          <p className="text-gray-600 font-medium">Memeriksa status shift...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">

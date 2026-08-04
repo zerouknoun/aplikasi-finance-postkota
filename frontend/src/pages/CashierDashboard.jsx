@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { db, auth } from '../firebase';
-import { collection, getDocs, addDoc, doc, updateDoc, increment, serverTimestamp, query, where } from 'firebase/firestore';
+import { collection, getDocs, onSnapshot, addDoc, setDoc, doc, updateDoc, increment, serverTimestamp, query, where } from 'firebase/firestore';
 import { Capacitor } from '@capacitor/core';
 
 export default function CashierDashboard({ user }) {
@@ -29,17 +29,18 @@ export default function CashierDashboard({ user }) {
   const [endShiftReport, setEndShiftReport] = useState('');
   
   useEffect(() => {
-    fetchProducts();
-  }, []);
-
-  const fetchProducts = async () => {
-    const querySnapshot = await getDocs(collection(db, 'products'));
-    const productsData = [];
-    querySnapshot.forEach((doc) => {
-      productsData.push({ id: doc.id, ...doc.data() });
+    const unsubscribe = onSnapshot(collection(db, 'products'), (snapshot) => {
+      const productsData = [];
+      snapshot.forEach((doc) => {
+        productsData.push({ id: doc.id, ...doc.data() });
+      });
+      setProducts(productsData);
+    }, (err) => {
+      console.error("Error fetching products:", err);
     });
-    setProducts(productsData);
-  };
+
+    return () => unsubscribe();
+  }, []);
 
   const addToCart = (product) => {
     setCart(prev => {
@@ -82,8 +83,9 @@ export default function CashierDashboard({ user }) {
         if (item.isCoffee) cupsUsed += item.quantity;
       });
 
-      // Write Order
-      const orderRef = await addDoc(collection(db, 'orders'), {
+      // Write Order (Tidak di-await agar tidak freeze saat offline)
+      const orderRef = doc(collection(db, 'orders'));
+      setDoc(orderRef, {
         shiftId,
         cashierId: user.id,
         totalAmount,
@@ -96,7 +98,7 @@ export default function CashierDashboard({ user }) {
 
       // Write Loan if needed
       if (isLoan && loanCustomer) {
-        await addDoc(collection(db, 'loans'), {
+        setDoc(doc(collection(db, 'loans')), {
           customerName: loanCustomer,
           amount: totalAmount,
           status: 'UNPAID',
@@ -106,7 +108,7 @@ export default function CashierDashboard({ user }) {
 
       // Update Shift cups
       if (cupsUsed > 0) {
-        await updateDoc(doc(db, 'shifts', shiftId), {
+        updateDoc(doc(db, 'shifts', shiftId), {
           cupsUsed: increment(cupsUsed)
         });
       }
@@ -258,7 +260,8 @@ export default function CashierDashboard({ user }) {
     if (!shiftId || !expenseName || !expenseAmount) return;
 
     try {
-      await addDoc(collection(db, 'expenses'), {
+      const expenseRef = doc(collection(db, 'expenses'));
+      setDoc(expenseRef, {
         shiftId,
         cashierId: user.id,
         itemName: expenseName,
